@@ -12,9 +12,10 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <title>Syllala Kabila</title>
 <style>
-:root{--text:#f1f5f9;--muted:#94a3b8;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.06);--green:#10b981;--teal:#14b8a6;--red:#ef4444;--purple:#a855f7;--blue:#3b82f6;--amber:#f59e0b}
+:root{--text:#f1f5f9;--muted:#94a3b8;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.06);--green:#10b981;--teal:#14b8a6;--red:#ef4444;--purple:#a855f7}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+body:not(.is-admin) .admin-only{display:none!important}
 html,body{margin:0;min-height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:#0b1020;padding-bottom:96px;overflow-x:hidden}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 10%,#064e3b 0,transparent 40%),radial-gradient(circle at 80% 30%,#312e81 0,transparent 40%),radial-gradient(circle at 50% 100%,#0f766e 0,transparent 45%),#0b1020}
@@ -25,9 +26,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(
 @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
 .ic{width:20px;height:20px;flex-shrink:0}
 .ic.sm{width:16px;height:16px}
-.ic.lg{width:28px;height:28px}
 button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:11px 16px;color:#fff;background:linear-gradient(135deg,#10b981,#0d9488);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .2s,filter .2s;box-shadow:0 6px 18px rgba(16,185,129,.25)}
-button:hover,.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}
 button:active{transform:scale(.97)}
 button.danger{background:linear-gradient(135deg,#ef4444,#be123c);box-shadow:0 6px 18px rgba(239,68,68,.25)}
 button.ghost{background:var(--glass);border:1px solid var(--line);box-shadow:none}
@@ -38,7 +38,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0
 select option{color:#0f172a}
 input::placeholder,textarea::placeholder{color:#64748b}
 .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.25);animation:rise .45s ease both}
-.card:hover{border-color:rgba(255,255,255,.18)}
 .card h3{margin:0 0 14px;font-size:16px;display:flex;align-items:center;gap:8px}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .grid{display:grid;gap:12px}
@@ -68,20 +67,20 @@ input::placeholder,textarea::placeholder{color:#64748b}
 .tabs button{flex:1;background:none;box-shadow:none;color:var(--muted);padding:9px;border-radius:11px}
 .tabs button.on{background:linear-gradient(135deg,#10b981,#0d9488);color:#fff;box-shadow:0 4px 12px rgba(16,185,129,.3)}
 .hero{text-align:center;padding:8px 0 4px}
-.logo{width:72px;height:72px;margin:0 auto 14px;border-radius:24px;background:linear-gradient(135deg,#34d399,#0d9488);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(16,185,129,.4);animation:pulse 3s ease-in-out infinite}
+.logo{width:72px;height:72px;margin:0 auto 14px;border-radius:24px;background:linear-gradient(135deg,#34d399,#0d9488);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(16,185,129,.4)}
 .logo .ic{width:36px;height:36px;color:#fff}
-@keyframes pulse{0%,100%{box-shadow:0 14px 34px rgba(16,185,129,.4)}50%{box-shadow:0 14px 48px rgba(16,185,129,.7)}}
 .centered{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .centered .card{width:100%;max-width:380px;margin:0}
 header.top{max-width:760px;margin:0 auto;padding:18px 16px 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 header.top h1{font-size:20px;margin:0;letter-spacing:.02em}
 main{max-width:760px;margin:0 auto;padding:10px 16px}
-nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:rgba(15,23,42,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:repeat(6,1fr);padding:6px;z-index:50;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-nav button{background:none;box-shadow:none;border-radius:16px;padding:8px 2px;font-size:10.5px;color:var(--muted);flex-direction:column;gap:3px;transform:none}
+nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:rgba(15,23,42,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:22px;display:flex;padding:6px;z-index:50;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+nav button{background:none;box-shadow:none;border-radius:16px;padding:8px 2px;font-size:10.5px;color:var(--muted);flex:1;flex-direction:column;gap:3px;transform:none}
 nav button:hover{filter:none;background:rgba(255,255,255,.05);transform:none}
 nav button.on{color:#fff;background:linear-gradient(135deg,rgba(16,185,129,.35),rgba(20,184,166,.15));box-shadow:inset 0 0 0 1px rgba(16,185,129,.5)}
 nav button.on .ic{color:#6ee7b7}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.roleline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 #toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-110px);background:linear-gradient(135deg,#10b981,#0d9488);color:#fff;padding:13px 20px;border-radius:16px;font-weight:700;transition:transform .4s cubic-bezier(.2,.9,.3,1.2);z-index:200;max-width:92%;box-shadow:0 12px 30px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center}
 #toast.err{background:linear-gradient(135deg,#ef4444,#be123c)}
 #toast.show{transform:translate(-50%,0)}
@@ -103,13 +102,11 @@ nav button.on .ic{color:#6ee7b7}
 
 <!-- Configuration manquante -->
 <section id="setup" class="centered" hidden>
-  <div class="card">
-    <div class="hero">
-      <div class="logo" data-ic="settings"></div>
-      <h2 style="margin:0 0 8px">Configuration requise</h2>
-      <p class="muted">Renseignez l'adresse et la clé de votre projet Supabase dans le fichier, puis rechargez la page.</p>
-    </div>
-  </div>
+  <div class="card"><div class="hero">
+    <div class="logo" data-ic="settings"></div>
+    <h2 style="margin:0 0 8px">Configuration requise</h2>
+    <p class="muted">Renseignez l'adresse et la clé de votre projet Supabase dans le fichier, puis rechargez la page.</p>
+  </div></div>
 </section>
 
 <!-- Connexion / inscription -->
@@ -134,11 +131,11 @@ nav button.on .ic{color:#6ee7b7}
 <!-- Créer ou rejoindre une famille -->
 <section id="family" class="centered" hidden>
   <div style="width:100%;max-width:380px">
-    <div class="card">
-      <div class="hero"><div class="logo" data-ic="users"></div>
-        <h2 style="margin:0 0 6px">Bienvenue</h2>
-        <p class="muted" style="margin:0 0 6px">Créez votre famille ou rejoignez-en une avec son code.</p></div>
-    </div>
+    <div class="card"><div class="hero">
+      <div class="logo" data-ic="users"></div>
+      <h2 style="margin:0 0 6px">Bienvenue</h2>
+      <p class="muted" style="margin:0">Créez votre famille ou rejoignez-en une avec son code.</p>
+    </div></div>
     <div class="card">
       <h3><span data-ic="plus"></span> Créer une famille</h3>
       <input id="f-name" placeholder="Nom de la famille">
@@ -149,6 +146,7 @@ nav button.on .ic{color:#6ee7b7}
       <input id="f-code" placeholder="Code d'invitation (8 caractères)" style="text-transform:uppercase">
       <button class="ghost" style="width:100%" onclick="joinFamily()">Rejoindre</button>
     </div>
+    <button class="ghost" id="family-back" style="width:100%;margin-bottom:10px" onclick="enterApp()" hidden>Retour à mes familles</button>
     <button class="ghost" style="width:100%" onclick="logout()"><span data-ic="logout"></span> Se déconnecter</button>
   </div>
 </section>
@@ -169,7 +167,7 @@ nav button.on .ic{color:#6ee7b7}
   <main>
     <!-- ACCUEIL -->
     <section id="v-home">
-      <div class="card" id="pending-card" hidden>
+      <div class="card admin-only" id="pending-card" hidden>
         <h3><span data-ic="check"></span> Paiements à valider</h3>
         <div id="pending-list"></div>
       </div>
@@ -206,7 +204,7 @@ nav button.on .ic{color:#6ee7b7}
       </div>
     </section>
 
-    <!-- SAISIE -->
+    <!-- PAYER / SAISIE -->
     <section id="v-saisie" hidden>
       <div class="card">
         <h3><span data-ic="wallet"></span> Payer ma cotisation</h3>
@@ -228,7 +226,7 @@ nav button.on .ic{color:#6ee7b7}
         <h3><span data-ic="arrowUp" class="pos"></span> <span id="pay-title">Déclarer un paiement</span></h3>
         <select id="p-member"></select>
         <div class="grid g2">
-          <select id="p-type" onchange="onPayType()">
+          <select id="p-type">
             <option value="mensuelle">Mensuelle</option>
             <option value="ramadan">Ramadan</option>
             <option value="offrande">Offrande</option>
@@ -243,7 +241,7 @@ nav button.on .ic{color:#6ee7b7}
         <input id="p-ref" placeholder="N° de transaction Orange Money (obligatoire pour un membre)">
         <button style="width:100%" onclick="addPayment()"><span data-ic="check"></span> <span id="pay-btn-txt">Envoyer pour validation</span></button>
       </div>
-      <div class="card">
+      <div class="card admin-only">
         <h3><span data-ic="arrowDown" class="neg"></span> Nouvelle dépense</h3>
         <input id="e-desc" placeholder="Description">
         <div class="grid g2">
@@ -257,13 +255,18 @@ nav button.on .ic{color:#6ee7b7}
 
     <!-- MEMBRES -->
     <section id="v-membres" hidden>
-      <div class="card">
+      <div class="card admin-only">
         <h3><span data-ic="plus"></span> Ajouter un membre</h3>
         <input id="m-name" placeholder="Nom complet">
         <input id="m-phone" type="tel" placeholder="Téléphone">
         <button style="width:100%" onclick="addMember()">Ajouter le membre</button>
       </div>
       <div id="members"></div>
+      <div class="card admin-only" style="margin-top:14px">
+        <h3><span data-ic="settings"></span> Accès à l'application</h3>
+        <p class="muted" style="margin-top:0">Le créateur peut nommer des trésoriers. Un trésorier gère les membres, valide les paiements et planifie les réunions.</p>
+        <div id="access-list"></div>
+      </div>
     </section>
 
     <!-- HISTORIQUE -->
@@ -278,7 +281,7 @@ nav button.on .ic{color:#6ee7b7}
           </select>
           <input id="h-month" type="month" onchange="renderHist()">
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div class="roleline">
           <span class="muted" id="hist-tot"></span>
           <button class="ghost small" onclick="exportCSV()"><span data-ic="download"></span> Exporter CSV</button>
         </div>
@@ -292,14 +295,17 @@ nav button.on .ic{color:#6ee7b7}
         <div class="muted" style="text-transform:uppercase;letter-spacing:.07em;font-size:12px">Total collecté (caisse)</div>
         <div style="font-size:34px;font-weight:900" class="grad" id="reu-total">0</div>
       </div>
-      <div class="card">
+      <div class="card admin-only">
         <h3><span data-ic="coins"></span> Ajouter à la caisse</h3>
         <input id="c-amount" type="number" min="0" placeholder="Montant">
         <input id="c-note" placeholder="Note (facultatif)">
         <button style="width:100%" onclick="addCaisse()">Ajouter au cumul</button>
-        <div id="caisse-log" style="margin-top:14px"></div>
       </div>
       <div class="card">
+        <h3><span data-ic="coins"></span> Dernières contributions</h3>
+        <div id="caisse-log"></div>
+      </div>
+      <div class="card admin-only">
         <h3><span data-ic="calendar"></span> Planifier une réunion</h3>
         <input id="r-title" placeholder="Titre de la réunion">
         <input id="r-date" type="datetime-local">
@@ -307,27 +313,41 @@ nav button.on .ic{color:#6ee7b7}
         <textarea id="r-details" rows="3" placeholder="Ordre du jour…"></textarea>
         <button style="width:100%" onclick="addMeeting()">Créer la réunion</button>
       </div>
+      <h3 style="margin:18px 4px 10px;font-size:16px">Programme des réunions</h3>
       <div id="meetings"></div>
     </section>
 
     <!-- RÉGLAGES -->
     <section id="v-reglages" hidden>
       <div class="card">
-        <h3><span data-ic="settings"></span> Famille</h3>
+        <h3><span data-ic="calendar"></span> Notifications</h3>
+        <p class="muted" style="margin-top:0">Recevez les rappels des réunions et des cotisations manquantes sur ce téléphone.</p>
+        <p class="muted" id="notif-ios" hidden>Sur iPhone : ajoutez d'abord l'application à l'écran d'accueil (bouton Partager, puis « Sur l'écran d'accueil »), puis ouvrez-la depuis cette icône.</p>
+        <div class="roleline">
+          <span id="notif-state" class="muted">Vérification…</span>
+          <button id="notif-btn" onclick="toggleNotifications()">Activer</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span data-ic="users"></span> Mes familles</h3>
+        <div id="families"></div>
+        <button class="ghost" style="width:100%;margin-top:6px" onclick="addFamily()"><span data-ic="plus"></span> Créer ou rejoindre une autre famille</button>
+      </div>
+      <div class="card admin-only">
+        <h3><span data-ic="settings"></span> Paramètres de la famille</h3>
         <input id="g-name" placeholder="Nom de la famille">
         <div class="grid g2">
           <input id="g-monthly" type="number" min="0" placeholder="Cotisation mensuelle">
           <input id="g-currency" placeholder="Devise (ex : F)">
         </div>
-        <h3 style="margin-top:18px"><span data-ic="wallet"></span> Compte marchand</h3>
+        <h3 style="margin-top:16px"><span data-ic="wallet"></span> Compte marchand</h3>
         <div class="grid g2">
           <input id="g-merch" placeholder="Numéro marchand Orange Money">
-          <input id="g-merch-name" placeholder="Nom affiché (ex : Syllala Kabila)">
+          <input id="g-merch-name" placeholder="Nom affiché">
         </div>
-        <button id="g-save" style="width:100%" onclick="saveGroup()">Enregistrer</button>
-        <p class="muted" id="g-note" style="margin:10px 0 0"></p>
+        <button style="width:100%" onclick="saveGroup()">Enregistrer</button>
       </div>
-      <div class="card">
+      <div class="card admin-only">
         <h3><span data-ic="users"></span> Inviter quelqu'un</h3>
         <p class="muted" style="margin-top:0">Partagez ce code : la personne le saisit à l'écran « Rejoindre une famille ».</p>
         <div class="row"><b id="g-code" style="font-size:22px;letter-spacing:.2em">—</b><button class="ghost small" onclick="copyCode()">Copier</button></div>
@@ -338,7 +358,7 @@ nav button.on .ic{color:#6ee7b7}
         <button class="ghost" style="width:100%" onclick="changePassword()">Modifier le mot de passe</button>
       </div>
       <div class="card">
-        <h3><span data-ic="download"></span> Données</h3>
+        <h3><span data-ic="download"></span> Compte</h3>
         <button class="ghost" style="width:100%" onclick="exportCSV()"><span data-ic="download"></span> Exporter l'historique (CSV)</button>
         <button class="ghost" style="width:100%;margin-top:10px" onclick="logout()"><span data-ic="logout"></span> Se déconnecter</button>
       </div>
@@ -347,10 +367,10 @@ nav button.on .ic{color:#6ee7b7}
 
   <nav class="no-print">
     <button data-v="home" class="on" onclick="go('home')"><span data-ic="home"></span>Accueil</button>
-    <button data-v="saisie" onclick="go('saisie')"><span data-ic="plus"></span>Saisie</button>
-    <button data-v="membres" onclick="go('membres')"><span data-ic="users"></span>Membres</button>
+    <button data-v="saisie" onclick="go('saisie')"><span data-ic="plus"></span>Payer</button>
+    <button data-v="membres" class="admin-only" onclick="go('membres')"><span data-ic="users"></span>Membres</button>
     <button data-v="hist" onclick="go('hist')"><span data-ic="history"></span>Historique</button>
-    <button data-v="caisse" onclick="go('caisse')"><span data-ic="coins"></span>Caisse</button>
+    <button data-v="caisse" onclick="go('caisse')"><span data-ic="calendar"></span>Réunions</button>
     <button data-v="reglages" onclick="go('reglages')"><span data-ic="settings"></span>Réglages</button>
   </nav>
 </div>
@@ -360,7 +380,6 @@ nav button.on .ic{color:#6ee7b7}
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
-  // Hors ligne et installation : enregistre le service worker si le navigateur le permet
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
@@ -369,8 +388,9 @@ nav button.on .ic{color:#6ee7b7}
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 /* ============ CONFIGURATION : à remplir avec votre projet Supabase ============ */
-const SUPABASE_URL = 'https://xjxucuuxmxwianecmqoj.supabase.co';          // ex : https://xxxx.supabase.co
-const SUPABASE_ANON_KEY = 'sb_publishable_zK4KkJEG95lvIOH1at82Cg_Km278mU_';         // clé « anon public »
+const SUPABASE_URL = 'https://xjxucuuxmxwianecmqoj.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_zK4KkJEG95lvIOH1at82Cg_Km278mU_';
+const VAPID_PUBLIC_KEY = 'BDAR1Cq1HBF1ia3QFoYafY5U34iEgT1rYJhJLArKJqTU-UNOPeTZQZUiTWoeSCOK-Cc-o8wl5CUxDHU2bfiY4rg';
 /* ============================================================================= */
 
 const CONFIGURED = !SUPABASE_URL.startsWith('VOTRE');
@@ -380,7 +400,7 @@ const EXP_CATS = ['Général', 'Nourriture', 'Santé', 'Éducation', 'Transport'
 const PAY_TYPES = { mensuelle: 'Mensuelle', ramadan: 'Ramadan', offrande: 'Offrande', autre: 'Autre' };
 const PALETTE = ['#10b981', '#3b82f6', '#a855f7', '#f59e0b', '#ef4444', '#14b8a6', '#ec4899'];
 
-/* ---------- Icônes (style trait, cohérent) ---------- */
+/* ---------- Icônes ---------- */
 const I = {
   home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -392,7 +412,6 @@ const I = {
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
   trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
   edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
-  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
   download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
   printer: '<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
@@ -405,21 +424,20 @@ const I = {
 function ic(name, cls = '') {
   return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name] || ''}</svg>`;
 }
-function paintIcons(root = document) {
-  root.querySelectorAll('[data-ic]').forEach(el => {
-    const cls = el.className && el.tagName === 'SPAN' ? '' : '';
-    el.innerHTML = ic(el.dataset.ic, cls);
-  });
+function paintIcons() {
+  document.querySelectorAll('[data-ic]').forEach(el => { el.innerHTML = ic(el.dataset.ic); });
 }
 
 /* ---------- État ---------- */
 let user = null;
+let groups = [];
 let group = null;
+let role = 'member';
 let D = { members: [], payments: [], expenses: [], meetings: [], caisse: [] };
 let view = 'home';
 let authMode = 'login';
 let charts = {};
-let subscribed = false;
+let channels = [];
 
 /* ---------- Utilitaires ---------- */
 const $ = id => document.getElementById(id);
@@ -460,13 +478,14 @@ function download(content, type, name) {
 function show(id) {
   ['setup', 'auth', 'family', 'app'].forEach(x => { $(x).hidden = x !== id; });
 }
+function isAdmin() { return role === 'owner' || role === 'treasurer'; }
+function isOwner() { return role === 'owner'; }
 
 /* ---------- Authentification ---------- */
 function switchAuth(m) {
   authMode = m;
   $('f-name-wrap').hidden = m !== 'signup';
   $('a-go').textContent = m === 'login' ? 'Se connecter' : 'Créer mon compte';
-  $('a-pass').autocomplete = m === 'login' ? 'current-password' : 'new-password';
   $('tab-login').classList.toggle('on', m === 'login');
   $('tab-signup').classList.toggle('on', m === 'signup');
 }
@@ -502,32 +521,71 @@ async function changePassword() {
   toast('Mot de passe modifié');
 }
 
-/* ---------- Familles ---------- */
-async function enterApp() {
-  const { data: groups, error } = await sb.from('groups').select('*').order('created_at');
+/* ---------- Familles et rôles ---------- */
+async function enterApp(preferId) {
+  const { data, error } = await sb.from('groups').select('*').order('created_at');
   if (error) { toast(error.message, true); return show('auth'); }
+  groups = data || [];
   if (!groups.length) return show('family');
-  group = groups[0];
+  let keep = preferId;
+  try { keep = keep || localStorage.getItem('syllala_group'); } catch (e) {}
+  group = groups.find(g => g.id === keep) || groups[0];
+  try { localStorage.setItem('syllala_group', group.id); } catch (e) {}
+  await loadRole();
+  await saveMyName();
   await loadAll();
   subscribe();
   show('app');
   go('home');
 }
 
+async function loadRole() {
+  if (group.owner === user.id) { role = 'owner'; }
+  else {
+    const { data } = await sb.from('group_members').select('role').eq('group_id', group.id).eq('user_id', user.id).maybeSingle();
+    role = data?.role || 'member';
+  }
+  document.body.classList.toggle('is-admin', isAdmin());
+}
+
+async function saveMyName() {
+  const name = user.user_metadata?.full_name || user.email;
+  await sb.from('group_members').update({ name }).eq('group_id', group.id).eq('user_id', user.id);
+}
+
 async function createFamily() {
   const name = v('f-name');
   if (!name) return toast('Donnez un nom à la famille', true);
-  const { error } = await sb.rpc('create_group', { gname: name, gmonthly: 500, gcurrency: 'F' });
+  const { data: gid, error } = await sb.rpc('create_group', { gname: name, gmonthly: 500, gcurrency: 'F' });
   if (error) return toast(error.message, true);
-  enterApp();
+  enterApp(gid);
 }
 
 async function joinFamily() {
   const code = v('f-code').toUpperCase();
   if (!code) return toast('Entrez le code', true);
-  const { error } = await sb.rpc('join_group', { join_code: code });
+  const { data: gid, error } = await sb.rpc('join_group', { join_code: code });
   if (error) return toast(error.message, true);
-  enterApp();
+  enterApp(gid);
+}
+
+function addFamily() {
+  $('family-back').hidden = false;
+  show('family');
+}
+
+function switchFamily(id) {
+  enterApp(id);
+}
+
+function renderFamilies() {
+  $('families').innerHTML = groups.map(g => {
+    const current = g.id === group.id;
+    return `<div class="row">
+      <div style="min-width:0"><b>${esc(g.name)}</b><div class="muted">${current ? 'Famille actuelle' : ''}</div></div>
+      ${current ? '<span class="badge b-ok">Ouverte</span>' : `<button class="ghost small" onclick="switchFamily('${g.id}')">Ouvrir</button>`}
+    </div>`;
+  }).join('');
 }
 
 async function loadAll() {
@@ -551,13 +609,12 @@ async function refresh() {
 }
 
 function subscribe() {
-  if (subscribed || !sb) return;
-  subscribed = true;
-  ['members', 'payments', 'expenses', 'meetings', 'caisse'].forEach(t => {
-    sb.channel('rt-' + t)
+  channels.forEach(c => sb.removeChannel(c));
+  channels = ['members', 'payments', 'expenses', 'meetings', 'caisse'].map(t =>
+    sb.channel('rt-' + group.id + '-' + t)
       .on('postgres_changes', { event: '*', schema: 'public', table: t, filter: `group_id=eq.${group.id}` }, () => refresh())
-      .subscribe();
-  });
+      .subscribe()
+  );
 }
 
 async function write(promise, msg) {
@@ -573,7 +630,8 @@ async function write(promise, msg) {
 
 /* ---------- Calculs ---------- */
 function totals() {
-  const inn = D.payments.filter(p => p.status === 'validated').reduce((a, p) => a + Number(p.amount), 0);
+  const valid = D.payments.filter(p => p.status === 'validated');
+  const inn = valid.reduce((a, p) => a + Number(p.amount), 0);
   const out = D.expenses.reduce((a, e) => a + Number(e.amount), 0);
   const caisse = D.caisse.reduce((a, c) => a + Number(c.amount), 0);
   return { inn, out, net: inn - out, caisse };
@@ -611,10 +669,12 @@ function getFiltered() {
 /* ---------- Navigation ---------- */
 const VIEWS = ['home', 'saisie', 'membres', 'hist', 'caisse', 'reglages'];
 function go(name) {
+  if (name === 'membres' && !isAdmin()) name = 'home';
   view = name;
-  VIEWS.forEach(x => { $('v-' + (x === 'reglages' ? 'reglages' : x)).hidden = x !== name; });
+  VIEWS.forEach(x => { $('v-' + x).hidden = x !== name; });
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === name));
-  if (name === 'reglages') fillSettings();
+  if (name === 'reglages') { fillSettings(); renderFamilies(); renderNotifState(); }
+  if (name === 'membres') renderAccess();
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -647,6 +707,36 @@ function renderSelects() {
   if (pc) cat.value = pc;
 }
 
+function renderMerchant() {
+  $('merch-num').textContent = group.merchant_number || 'Non renseigné';
+  $('merch-name').textContent = group.merchant_name || '';
+  $('pay-title').textContent = isAdmin() ? 'Enregistrer un paiement' : 'Déclarer un paiement';
+  $('pay-btn-txt').textContent = isAdmin() ? 'Enregistrer le paiement' : 'Envoyer pour validation';
+}
+
+function copyMerchant() {
+  if (!group.merchant_number) return toast('Numéro marchand non renseigné', true);
+  navigator.clipboard?.writeText(group.merchant_number);
+  toast('Numéro copié');
+}
+
+function renderPending() {
+  if (!isAdmin()) return;
+  const list = D.payments.filter(p => p.status === 'pending');
+  $('pending-card').hidden = list.length === 0;
+  $('pending-list').innerHTML = list.map(p => `
+    <div class="row">
+      <div style="min-width:0">
+        <b>${esc(p.member_name)}</b> · ${fmt(p.amount)}
+        <div class="muted">${esc(PAY_TYPES[p.type] || p.type)} · Réf. ${esc(p.reference || '—')} · ${new Date(p.date + 'T00:00').toLocaleDateString('fr-FR')}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="small" onclick="validatePayment('${p.id}')" title="Valider">${ic('check', 'sm')}</button>
+        <button class="danger small" onclick="rejectPayment('${p.id}')" title="Refuser">${ic('x', 'sm')}</button>
+      </div>
+    </div>`).join('');
+}
+
 function renderHome() {
   if (view !== 'home') return;
   const t = totals();
@@ -656,7 +746,6 @@ function renderHome() {
   $('s-net').className = t.net >= 0 ? 'pos' : 'neg';
   $('s-caisse').textContent = fmt(t.caisse);
 
-  // Cotisations
   const n = D.members.length;
   const ok = D.members.filter(m => memberStatus(m) === 'ok').length;
   const pct = n ? Math.round(ok / n * 100) : 0;
@@ -666,7 +755,7 @@ function renderHome() {
   $('ring-txt').textContent = pct + '%';
   $('mo-bar').style.width = pct + '%';
   if (!n) {
-    $('mo-text').textContent = 'Ajoutez des membres pour suivre les cotisations.';
+    $('mo-text').textContent = 'Aucun membre pour le moment.';
     $('mo-unpaid').innerHTML = '';
   } else {
     $('mo-text').textContent = `${ok}/${n} membres à jour pour ${monthLabel(curMonth())}`;
@@ -678,7 +767,6 @@ function renderHome() {
         }).join('')
       : '<p class="pos" style="margin:0">Tout le monde est à jour 🎉</p>';
   }
-
   drawCharts();
 }
 
@@ -751,18 +839,42 @@ function renderMembers() {
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
             ${statusBadge(st)}
-            <div style="display:flex;gap:6px">
+            <div class="admin-only" style="display:flex;gap:6px">
               <button class="ghost small" onclick="editMember('${m.id}')" title="Modifier">${ic('edit', 'sm')}</button>
               <button class="danger small" onclick="deleteMember('${m.id}')" title="Supprimer">${ic('trash', 'sm')}</button>
             </div>
           </div>
         </div>`;
       }).join('')
-    : '<p class="muted">Aucun membre. Ajoutez-en un ci-dessus.</p>';
+    : '<p class="muted">Aucun membre pour le moment.</p>';
+}
+
+async function renderAccess() {
+  if (!isAdmin()) return;
+  const { data, error } = await sb.from('group_members').select('user_id,role,name').eq('group_id', group.id).order('name');
+  if (error) return toast(error.message, true);
+  $('access-list').innerHTML = (data || []).map(a => {
+    const label = a.name || 'Compte sans nom';
+    const me = a.user_id === user.id ? ' (vous)' : '';
+    let right;
+    if (a.role === 'owner') right = '<span class="badge b-ok">Créateur</span>';
+    else if (isOwner()) right = `<select onchange="setRole('${a.user_id}', this.value)" style="width:auto;margin:0;padding:6px 8px">
+        <option value="treasurer" ${a.role === 'treasurer' ? 'selected' : ''}>Trésorier</option>
+        <option value="member" ${a.role === 'member' ? 'selected' : ''}>Membre</option></select>`;
+    else right = `<span class="badge b-neutral">${a.role === 'treasurer' ? 'Trésorier' : 'Membre'}</span>`;
+    return `<div class="row"><span>${esc(label)}${me}</span>${right}</div>`;
+  }).join('') || '<p class="muted">Aucun compte.</p>';
+}
+
+async function setRole(uid, newRole) {
+  const { error } = await sb.rpc('set_member_role', { gid: group.id, uid, newrole: newRole });
+  if (error) return toast(error.message, true);
+  toast('Rôle mis à jour');
+  renderAccess();
 }
 
 function renderHist() {
-  if (view !== 'hist' && view !== 'reglages') return;
+  if (view !== 'hist') return;
   const list = getFiltered();
   const t = list.reduce((a, x) => { if (x.pending) return a; if (x.kind === 'in') a.i += x.amount; else a.o += x.amount; return a; }, { i: 0, o: 0 });
   $('hist-tot').textContent = `${list.length} opération(s) · Entrées ${fmt(t.i)} · Dépenses ${fmt(t.o)}`;
@@ -775,7 +887,7 @@ function renderHist() {
         </div>
         <div style="display:flex;align-items:center;gap:8px;white-space:nowrap">
           <b class="${x.kind === 'in' ? 'pos' : 'neg'}">${x.kind === 'in' ? '+' : '−'}${fmt(x.amount)}</b>
-          <button class="ghost small" onclick="deleteEntry('${x.kind}','${x.id}')" title="Supprimer">${ic('trash', 'sm')}</button>
+          <button class="ghost small admin-only" onclick="deleteEntry('${x.kind}','${x.id}')" title="Supprimer">${ic('trash', 'sm')}</button>
         </div>
       </div>`).join('')
     : '<p class="muted">Aucune opération trouvée.</p>';
@@ -786,11 +898,11 @@ function renderCaisse() {
   const total = D.caisse.reduce((a, c) => a + Number(c.amount), 0);
   $('reu-total').textContent = fmt(total);
   $('caisse-log').innerHTML = D.caisse.length
-    ? '<p class="muted" style="margin:0 0 8px">Dernières contributions</p>' + D.caisse.slice(0, 8).map(l => `
+    ? D.caisse.slice(0, 8).map(l => `
         <div class="row">
           <span>${new Date(l.date + 'T00:00').toLocaleDateString('fr-FR')}${l.note ? ' · ' + esc(l.note) : ''}</span>
           <span style="display:flex;align-items:center;gap:8px"><b class="pos">+${fmt(l.amount)}</b>
-            <button class="ghost small" onclick="delCaisse('${l.id}')" title="Supprimer">${ic('trash', 'sm')}</button></span>
+            <button class="ghost small admin-only" onclick="delCaisse('${l.id}')" title="Supprimer">${ic('trash', 'sm')}</button></span>
         </div>`).join('')
     : '<p class="muted">Aucune contribution enregistrée.</p>';
 
@@ -808,45 +920,51 @@ function renderCaisse() {
               <div class="muted">📍 ${esc(r.lieu)}</div>
               ${r.details ? `<div class="muted" style="margin-top:8px;white-space:pre-wrap">${esc(r.details)}</div>` : ''}
             </div>
-            <button class="danger small" onclick="deleteMeeting('${r.id}')" title="Supprimer">${ic('trash', 'sm')}</button>
+            <button class="danger small admin-only" onclick="deleteMeeting('${r.id}')" title="Supprimer">${ic('trash', 'sm')}</button>
           </div>
         </div>`;
       }).join('')
-    : '';
+    : '<p class="muted">Aucune réunion planifiée.</p>';
 }
 
 function fillSettings() {
-  const isOwner = group.owner === user.id;
   $('g-name').value = group.name;
   $('g-monthly').value = group.monthly;
   $('g-currency').value = group.currency;
   $('g-merch').value = group.merchant_number || '';
   $('g-merch-name').value = group.merchant_name || '';
   $('g-code').textContent = group.code;
-  ['g-name', 'g-monthly', 'g-currency', 'g-merch', 'g-merch-name'].forEach(i => { $(i).disabled = !isOwner; });
-  $('g-save').hidden = !isOwner;
-  $('g-note').textContent = isOwner ? '' : 'Seul le créateur de la famille peut modifier ces paramètres.';
 }
 
-/* ---------- Actions : saisie ---------- */
+/* ---------- Actions : paiements ---------- */
 function onPayType() {
   if ($('p-type').value === 'mensuelle') $('p-amount').value = group.monthly;
 }
+$('p-type').addEventListener('change', onPayType);
 
 async function addPayment() {
   const mid = v('p-member');
   const amount = parseInt(v('p-amount'), 10);
+  const ref = v('p-ref');
   if (!mid) return toast("Ajoutez d'abord un membre", true);
   if (!(amount > 0)) return toast('Montant invalide', true);
-  const ref = v('p-ref');
-  if (!isOwner() && !ref) return toast('Saisissez le numéro de transaction Orange Money', true);
+  if (!isAdmin() && !ref) return toast('Saisissez le numéro de transaction Orange Money', true);
   const m = D.members.find(x => x.id === mid);
   const ok = await write(sb.from('payments').insert({
     group_id: group.id, member_id: mid, member_name: m ? m.name : 'Inconnu',
     type: $('p-type').value, amount, date: v('p-date') || today(), note: v('p-note'), created_by: user.id,
-    reference: ref, status: isOwner() ? 'validated' : 'pending'
-  }), isOwner() ? 'Paiement enregistré' : 'Paiement envoyé au trésorier pour validation');
+    reference: ref, status: isAdmin() ? 'validated' : 'pending'
+  }), isAdmin() ? 'Paiement enregistré' : 'Paiement envoyé au trésorier pour validation');
   if (ok) clearFields('p-amount', 'p-note', 'p-ref');
+}
+
+async function validatePayment(id) {
+  await write(sb.from('payments').update({ status: 'validated' }).eq('id', id), 'Paiement validé');
+}
+
+async function rejectPayment(id) {
+  if (!confirm('Refuser et supprimer ce paiement déclaré ?')) return;
+  await write(sb.from('payments').delete().eq('id', id), 'Paiement refusé');
 }
 
 async function addExpense() {
@@ -929,7 +1047,7 @@ async function deleteMeeting(id) {
   await write(sb.from('meetings').delete().eq('id', id), 'Réunion supprimée');
 }
 
-/* ---------- Réglages ---------- */
+/* ---------- Réglages de la famille ---------- */
 async function saveGroup() {
   const name = v('g-name') || group.name;
   const monthly = parseInt(v('g-monthly'), 10) || 500;
@@ -937,7 +1055,10 @@ async function saveGroup() {
   const { error } = await sb.from('groups').update({ name, monthly, currency, merchant_number: v('g-merch'), merchant_name: v('g-merch-name') }).eq('id', group.id);
   if (error) return toast(error.message, true);
   const { data } = await sb.from('groups').select('*').eq('id', group.id).single();
-  if (data) group = data;
+  if (data) {
+    group = data;
+    groups = groups.map(g => g.id === data.id ? data : g);
+  }
   fillSettings();
   render();
   toast('Famille mise à jour');
@@ -955,7 +1076,7 @@ function printReport() {
   const memberRows = D.members.map(m =>
     `<tr><td>${esc(m.name)}</td><td>${esc(m.phone)}</td><td>${fmt(monthlyPaid(m.id, month))}</td><td>${memberStatus(m) === 'ok' ? 'À jour' : memberStatus(m) === 'partial' ? 'Partiel' : 'Non payé'}</td></tr>`
   ).join('');
-  const entryRows = allEntries().sort((a, b) => b.date.localeCompare(a.date)).map(x =>
+  const entryRows = allEntries().filter(x => !x.pending).sort((a, b) => b.date.localeCompare(a.date)).map(x =>
     `<tr><td>${x.date}</td><td>${x.kind === 'in' ? 'Entrée' : 'Dépense'}</td><td>${esc(x.label)}</td><td>${fmt(x.amount)}</td></tr>`
   ).join('');
   $('printArea').innerHTML = `
@@ -968,55 +1089,71 @@ function printReport() {
   window.print();
 }
 
-/* ---------- Paiements : compte marchand, validation ---------- */
-function isOwner() { return !!group && !!user && group.owner === user.id; }
-
-function renderMerchant() {
-  $('merch-num').textContent = group.merchant_number || 'Non renseigné';
-  $('merch-name').textContent = group.merchant_name || '';
-  $('pay-title').textContent = isOwner() ? 'Enregistrer un paiement' : 'Déclarer un paiement';
-  $('pay-btn-txt').textContent = isOwner() ? 'Enregistrer le paiement' : 'Envoyer pour validation';
+/* ---------- Notifications push ---------- */
+function urlB64ToUint8Array(b64) {
+  const pad = '='.repeat((4 - (b64.length % 4)) % 4);
+  const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
 }
 
-function copyMerchant() {
-  if (!group.merchant_number) return toast('Numéro marchand non renseigné', true);
-  navigator.clipboard?.writeText(group.merchant_number);
-  toast('Numéro copié');
+function notifSupported() {
+  return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 }
 
-function renderPending() {
-  const list = D.payments.filter(p => p.status === 'pending');
-  $('pending-card').hidden = list.length === 0;
-  $('pending-list').innerHTML = list.map(p => `
-    <div class="row">
-      <div style="min-width:0">
-        <b>${esc(p.member_name)}</b> · ${fmt(p.amount)}
-        <div class="muted">${esc(PAY_TYPES[p.type] || p.type)} · Réf. ${esc(p.reference || '—')} · ${new Date(p.date + 'T00:00').toLocaleDateString('fr-FR')}</div>
-      </div>
-      ${isOwner()
-        ? `<div style="display:flex;gap:6px">
-             <button class="small" onclick="validatePayment('${p.id}')" title="Valider">${ic('check', 'sm')}</button>
-             <button class="danger small" onclick="rejectPayment('${p.id}')" title="Refuser">${ic('x', 'sm')}</button>
-           </div>`
-        : '<span class="badge b-part">En attente</span>'}
-    </div>`).join('');
+async function currentSub() {
+  const reg = await navigator.serviceWorker.ready;
+  return reg.pushManager.getSubscription();
 }
 
-async function validatePayment(id) {
-  await write(sb.from('payments').update({ status: 'validated' }).eq('id', id), 'Paiement validé');
+async function renderNotifState() {
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  $('notif-ios').hidden = !(isIOS && !standalone);
+  if (!notifSupported()) {
+    $('notif-state').textContent = 'Non disponible sur ce navigateur';
+    $('notif-btn').disabled = true;
+    return;
+  }
+  const sub = await currentSub();
+  const enabled = !!sub && Notification.permission === 'granted';
+  $('notif-state').textContent = enabled ? 'Activées sur cet appareil' : 'Désactivées';
+  $('notif-btn').textContent = enabled ? 'Désactiver' : 'Activer';
+  $('notif-btn').className = enabled ? 'ghost' : '';
 }
 
-async function rejectPayment(id) {
-  if (!confirm('Refuser et supprimer ce paiement déclaré ?')) return;
-  await write(sb.from('payments').delete().eq('id', id), 'Paiement refusé');
+async function toggleNotifications() {
+  if (!notifSupported()) return toast('Notifications non disponibles ici', true);
+  const sub = await currentSub();
+  if (sub) {
+    const endpoint = sub.endpoint;
+    await sb.from('push_subscriptions').delete().eq('endpoint', endpoint).eq('user_id', user.id);
+    await sub.unsubscribe();
+    toast('Notifications désactivées');
+    return renderNotifState();
+  }
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') {
+    toast('Autorisez les notifications dans les réglages du navigateur', true);
+    return renderNotifState();
+  }
+  const reg = await navigator.serviceWorker.ready;
+  const newSub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC_KEY) });
+  const j = newSub.toJSON();
+  const { error } = await sb.from('push_subscriptions').upsert(
+    { user_id: user.id, group_id: group.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth },
+    { onConflict: 'endpoint,group_id' }
+  );
+  if (error) { await newSub.unsubscribe(); return toast(error.message, true); }
+  toast('Notifications activées');
+  renderNotifState();
 }
 
 /* ---------- Exposition aux boutons HTML ---------- */
 Object.assign(window, {
-  go, switchAuth, authSubmit, logout, changePassword, createFamily, joinFamily,
-  onPayType, addPayment, addExpense, addMember, editMember, deleteMember,
-  renderHist, deleteEntry, exportCSV, addCaisse, delCaisse, addMeeting, deleteMeeting,
-  saveGroup, copyCode, printReport, copyMerchant, validatePayment, rejectPayment
+  go, switchAuth, authSubmit, logout, changePassword, createFamily, joinFamily, addFamily, switchFamily,
+  onPayType, addPayment, addExpense, addMember, editMember, deleteMember, renderHist,
+  deleteEntry, exportCSV, addCaisse, delCaisse, addMeeting, deleteMeeting,
+  saveGroup, copyCode, printReport, copyMerchant, validatePayment, rejectPayment, setRole, toggleNotifications
 });
 
 /* ---------- Démarrage ---------- */
@@ -1025,6 +1162,7 @@ $('p-date').value = today();
 $('e-date').value = today();
 $('a-pass').addEventListener('keydown', e => { if (e.key === 'Enter') authSubmit(); });
 $('f-code').addEventListener('keydown', e => { if (e.key === 'Enter') joinFamily(); });
+onPayType();
 
 (async function init() {
   if (!CONFIGURED) return show('setup');
